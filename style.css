@@ -589,6 +589,13 @@ button:active {
   justify-content: center;
 }
 
+.back-to-top img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
 .back-to-top:hover {
   transform: translateY(-2px);
   background:
