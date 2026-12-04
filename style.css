@@ -291,6 +291,7 @@ body {
 
 .multiply {
   font-size: 0;
+  color: transparent;
   margin-left: 6px;
   margin-right: 4px;
 }
@@ -298,6 +299,7 @@ body {
 .multiply::after {
   content: "x RM";
   font-size: 10px;
+  color: #244c73;
   word-spacing: 4px;
 }
 
