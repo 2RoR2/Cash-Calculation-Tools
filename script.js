@@ -617,9 +617,15 @@ function shareWhatsApp() {
   lines.push("", `*Total: RM ${document.getElementById("total").innerText}*`);
 
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`;
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (isMobile) {
+    window.location.assign(whatsappUrl);
+    return;
+  }
+
   const shareWindow = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   if (!shareWindow) {
-    showToast("Allow pop-ups to share via WhatsApp.", "error");
+    window.location.assign(whatsappUrl);
   }
 }
 
