@@ -618,6 +618,33 @@ button:active {
     inset 0 2px 5px rgba(100, 45, 0, 0.25);
 }
 
+/* The supplied mascot is the complete control; remove the glass shell. */
+.back-to-top,
+.back-to-top:hover,
+.back-to-top:active,
+.back-to-top:focus-visible {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  color: transparent;
+}
+
+.back-to-top:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.back-to-top:active,
+.back-to-top:focus-visible {
+  transform: scale(0.94);
+}
+
 .btn-save { background: #FF8C00; }
 .btn-pdf { background: #FFA500; }
 .btn-share { background: #FFB347; color: #222; }
