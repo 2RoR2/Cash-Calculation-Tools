@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Cash Count Receipt</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Libraries loaded with fallback -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+  <h1 class="app-title">Cash Count Receipt</h1>
+
+  <div class="main-grid">
+    <div class="receipt-area">
+      <div id="receiptArea">
+        <p>CASH COUNT</p>
+        <p>RECEIPT</p>
+        <div class="separator"></div>
+        <p><b>Receipt ID:</b></p>
+        <p id="receiptNo" class="receipt-no"></p>
+        <p><b>Date:</b></p>
+        <div style="text-align:center;">
+          <input type="date" id="date" style="font-size:13px;padding:6px 10px;" onchange="updateDayOfWeek()">
+        </div>
+        <p id="dayOfWeek" class="day-text"></p>
+        <p id="starIcon">⭐</p>
+        
+        <!-- Comment textarea -->
+        <textarea id="comments" class="comments-box" placeholder="Add notes or comments..." oninput="toggleCommentsDisplay();autoResizeTextarea(this)"></textarea>
+
+        <div class="cash-expenses">
+          <h3>Ice</h3>
+          <label class="ice-field">
+            <span>Payment status</span>
+            <select id="icePaymentStatus" onchange="calcCashExpenses()">
+              <option value="paid">Paid in cash</option>
+              <option value="unpaid">Not paid</option>
+            </select>
+          </label>
+          <label class="ice-field available-field">
+            <span>Bags left</span>
+            <div>
+              <input type="number" id="iceBagsLeft" min="0" step="0.5" placeholder="0.5" oninput="calcCashExpenses()" aria-label="Bags left">
+              <b>bags</b>
+            </div>
+          </label>
+          <small class="ice-help">You can enter half a bag (0.5).</small>
+          <div class="cash-expense-row">
+            <span class="bag-sent-label">New ice bags received:</span>
+            <input type="number" id="iceBagsSent" min="0" step="1" value="0" oninput="calcCashExpenses()" aria-label="New ice bags received">
+            <span class="multiply">× RM</span>
+            <span id="iceBagPrice" class="computed-value">0.00</span>
+            <span class="bag-cost-result">= RM</span>
+            <input type="number" id="iceBagTotal" min="0" step="0.01" value="0" oninput="calcCashExpenses()" aria-label="Total bag amount">
+          </div>
+          <p><span id="iceCashLabel">Total ice bag cash</span>: RM <span id="iceCashTotal">0.00</span></p>
+        </div>
+        
+        <div class="separator"></div>
+
+        <table>
+          <thead><tr><th style="font-size:12px;">Denomination</th><th style="font-size:12px;">Qty</th><th style="font-size:12px;">Amount</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+
+        <div class="separator"></div>
+        <h2>Total: RM <span id="total">0.00</span></h2>
+        <p style="font-size:9px;margin-top:6px;color:#666;text-align:center;">Thank you</p>
+
+        <div id="openingCashPanel" class="card">
+          <h3>Opening Cash Calculator</h3>
+          <label class="opening-target-row">
+            <span>Target opening cash</span>
+            <span class="opening-target-input">RM <input type="number" id="openingTarget" value="0" step="0.01" min="0" oninput="rememberOpeningTarget();calcOpeningCash()"></span>
+          </label>
+          <div class="separator" style="margin:8px 0;"></div>
+          <div class="opening-summary" aria-live="polite">
+            <div class="opening-summary-row">
+              <span>Counted total</span>
+              <strong>RM <span id="openingTotal">0.00</span></strong>
+            </div>
+            <div class="opening-summary-row">
+              <span>Left as opening cash</span>
+              <strong>RM <span id="openingLeft">0.00</span></strong>
+            </div>
+            <div class="opening-summary-row opening-takeout">
+              <span>Cash to take out</span>
+              <strong>RM <span id="cashToTakeOut">0.00</span></strong>
+            </div>
+          </div>
+          <div id="openingPlan" class="opening-plan">Enter a target to calculate.</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-save" onclick="saveReceipt()">Save</button>
+        <button class="btn-pdf" onclick="savePDF()">PDF</button>
+        <button class="btn-share" onclick="saveImage()">Image</button>
+        <button class="btn-whatsapp" onclick="shareWhatsApp()">WhatsApp</button>
+        <button class="btn-reset" onclick="resetForm()">New</button>
+        <label class="whatsapp-option">
+          <input type="checkbox" id="includeZeroDenominations" onchange="rememberWhatsAppPreference()">
+          Include zero denominations
+        </label>
+      </div>
+    </div>
+
+    <div class="container">
+      <h3>Receipt History</h3>
+      <input id="search" class="search-input" placeholder="Search by ID / date / total" oninput="renderHistory()">
+      <div id="history"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

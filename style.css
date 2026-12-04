@@ -1,0 +1,974 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Courier New', monospace;
+  background: linear-gradient(135deg, #FF8C00 0%, #FFB347 100%);
+  min-height: 100vh;
+  padding: 12px;
+}
+
+.app-title {
+  text-align: center;
+  color: #fff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  margin-bottom: 16px;
+  font-size: 24px;
+  font-family: 'Courier New', monospace;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.receipt-area {
+  background: #fff9f0;
+  padding: 16px 12px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
+}
+
+#receiptArea {
+  background: #fff;
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  padding: 16px 12px;
+  border: 2px solid #FF8C00;
+  border-radius: 8px;
+  font-size: 12px;
+  box-shadow: inset 0 0 10px rgba(255, 140, 0, 0.1);
+  overflow: visible;
+}
+
+#receiptArea p {
+  text-align: center;
+  margin: 6px 0;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+#receiptArea .separator {
+  border-top: 2px dashed #FF8C00;
+  margin: 10px 0;
+  padding-top: 8px;
+}
+
+#receiptArea h2 {
+  font-size: 15px;
+  margin: 10px 0;
+  border-top: 2px solid #FF8C00;
+  padding-top: 8px;
+  text-align: center;
+}
+
+#receiptArea table {
+  width: 100%;
+  font-size: 11px;
+  border-collapse: collapse;
+}
+
+#receiptArea th {
+  padding: 6px 2px;
+  font-size: 11px;
+  background: #FF8C00;
+  color: white;
+  text-align: center;
+}
+
+#receiptArea td {
+  padding: 6px 2px;
+  font-size: 11px;
+  text-align: center;
+  border-bottom: 1px solid #ffe0cc;
+  vertical-align: middle;
+}
+
+#receiptArea input[type="date"] {
+  font-size: 12px;
+  padding: 6px 8px;
+  border: 1px solid #FF8C00;
+  border-radius: 4px;
+  background: #fffbf5;
+  width: auto;
+  text-align: center;
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+}
+
+#receiptArea textarea {
+  width: 100%;
+  min-height: 60px;
+  overflow: hidden;
+  resize: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 10px;
+  border: 1px solid #e0b12b;
+  background: #fff7b8;
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
+  display: block;
+}
+
+.comments-box {
+  border: 1px solid #e0b12b;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 10px;
+  background: #fff7b8;
+  font-size: 12px;
+  box-shadow: 4px 4px 0 rgba(204, 153, 0, 0.2);
+}
+
+.cash-expenses {
+  margin: 8px 0;
+  padding: 12px;
+  border: 1px solid #9dbbd8;
+  border-radius: 8px;
+  background: #f5faff;
+  font-size: 11px;
+  font-family: Arial, sans-serif;
+  box-shadow: inset 0 0 10px rgba(111, 164, 215, 0.12);
+}
+
+.cash-expenses h3 {
+  margin: 0;
+  color: #173f67;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  text-align: center;
+}
+
+.ice-field {
+  display: block;
+  margin: 8px 0 4px;
+}
+
+.ice-field > span {
+  display: block;
+  margin-bottom: 5px;
+  color: #173f67;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.1px;
+}
+
+.ice-field input[type="number"],
+.ice-field select {
+  width: 100%;
+  max-width: none;
+  height: 34px;
+  padding: 6px 9px;
+  border: 2px solid #8eafd0;
+  border-radius: 7px;
+  background: #fafdff;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  text-align: left;
+}
+
+.ice-field select { cursor: pointer; }
+
+.ice-help {
+  display: block;
+  margin: 2px 0 10px;
+  color: #496b8d;
+  font-size: 11px;
+  font-family: Arial, sans-serif;
+}
+
+.available-field > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid #8eafd0;
+  background: #dcecff;
+}
+
+.available-field input[type="number"] {
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid #8eafd0;
+  border-radius: 6px;
+  background: #dcecff;
+  color: #17345f;
+  font-size: 20px;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+}
+
+.available-field input[type="number"]::placeholder {
+  color: #496b8d;
+  opacity: 1;
+  font-size: 12px;
+}
+
+.available-field b {
+  color: #17345f;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.cash-expenses label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 4px 0;
+}
+
+.cash-expenses .ice-field {
+  display: block;
+}
+
+.cash-expense-row {
+  display: grid;
+  grid-template-columns: auto 48px auto 52px auto 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 10px 0;
+  padding: 8px 4px;
+  border-top: 1px solid #c4d7e9;
+  border-bottom: 1px solid #c4d7e9;
+  color: #244c73;
+  font-family: Arial, sans-serif;
+}
+
+.cash-expense-row > span {
+  white-space: nowrap;
+}
+
+.cash-expense-row .bag-sent-label {
+  max-width: 120px;
+  white-space: normal;
+  line-height: 1.15;
+}
+
+.cash-expense-row input[type="number"] {
+  width: 52px;
+  max-width: 52px;
+  padding-left: 2px;
+  padding-right: 2px;
+  height: 30px;
+  border: 1.5px solid #9dbbd8;
+  border-radius: 6px;
+  background: #fff;
+  text-align: center;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+}
+
+.computed-value {
+  display: inline-block;
+  min-width: 42px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.multiply,
+.bag-cost-result,
+.bag-paid-label,
+.bag-sent-label {
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.multiply {
+  font-size: 0;
+  margin-left: 6px;
+  margin-right: 4px;
+}
+
+.multiply::after {
+  content: "x RM";
+  font-size: 10px;
+  word-spacing: 4px;
+}
+
+.cash-expenses input[type="number"] {
+  max-width: 90px;
+  padding: 5px 4px;
+  font-size: 12px;
+}
+
+.cash-expenses .ice-field input[type="number"] {
+  max-width: none;
+}
+
+.cash-expenses input[type="number"]:focus {
+  border-color: #8eafd0;
+  outline: 2px solid #8eafd0;
+  outline-offset: 1px;
+}
+
+.cash-expenses .cash-expense-row input[type="number"] {
+  border-color: #8eafd0;
+}
+
+.cash-expenses p {
+  margin-top: 7px;
+  border-top: 1px solid #c4d7e9;
+  padding-top: 6px;
+  text-align: right;
+  font-weight: bold;
+  color: #245a8d;
+}
+
+/* Keep all Ice controls in the Ice-blue theme. */
+.cash-expenses input[type="number"],
+.cash-expenses select {
+  border-color: #8eafd0 !important;
+}
+
+.cash-expenses input[type="number"]:focus,
+.cash-expenses select:focus {
+  outline: 2px solid #8eafd0 !important;
+  outline-offset: 1px;
+}
+
+.cash-expenses input[type="number"]:focus {
+  background: #dcecff !important;
+  box-shadow: 0 0 0 2px #8eafd0 !important;
+}
+
+.card {
+  background: #FFF5E6;
+  padding: 14px;
+  border-radius: 10px;
+  border-left: 4px solid #FF8C00;
+  margin-top: 14px;
+}
+
+.card h3 {
+  color: #FF8C00;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.opening-target-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.opening-target-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #8a4a00;
+  white-space: nowrap;
+}
+
+.opening-target-input input {
+  width: 96px;
+  padding: 7px 8px;
+  border: 1px solid #e0a12b;
+  border-radius: 6px;
+  background: #fffdf4;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  text-align: right;
+}
+
+.opening-summary {
+  display: grid;
+  gap: 6px;
+}
+
+.opening-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #edcf9f;
+  background: #fff1d9;
+  color: #4b321e;
+  font-size: 12px;
+}
+
+.opening-summary-row strong {
+  color: #5c3508;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.opening-takeout {
+  background: #ffd2a8;
+  border: 1px solid #dd8d4b;
+}
+
+.opening-takeout strong {
+  color: #943900;
+  font-size: 15px;
+}
+
+.opening-plan {
+  margin-top: 8px;
+  padding: 9px;
+  border-radius: 6px;
+  background: #fff2d9;
+  color: #5b4634;
+  font-size: 11px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.card p {
+  font-size: 12px;
+  margin: 4px 0;
+}
+
+.card input[type="number"] {
+  width: 100px;
+  padding: 6px;
+  border: 1px solid #FF8C00;
+  border-radius: 4px;
+  font-size: 13px;
+  background: #fff;
+  font-family: 'Courier New', monospace;
+}
+
+.cash-expenses select {
+  width: 100%;
+  max-width: none;
+  height: 34px;
+  padding: 6px 9px;
+  border: 1px solid #8eafd0;
+  border-radius: 7px;
+  background: #fff;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  color: #1f3f62;
+  cursor: pointer;
+}
+
+.cash-expenses select:focus {
+  outline: 2px solid #8eafd0;
+  outline-offset: 1px;
+}
+
+.cash-expenses select option {
+  padding: 8px;
+  background: #fff;
+  color: #1f3f62;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+button {
+  min-height: 36px;
+  padding: 0 13px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 13px;
+  transition: all 0.2s;
+  cursor: pointer;
+  background: #FF8C00;
+  color: white;
+  box-shadow: 0 2px 6px rgba(255, 140, 0, 0.3);
+  font-family: 'Courier New', monospace;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-save { min-width: 60px; }
+.btn-pdf { min-width: 52px; }
+.btn-share { min-width: 66px; }
+.btn-whatsapp { min-width: 88px; }
+.btn-reset { min-width: 58px; }
+
+button:active {
+  transform: scale(0.96);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 10000;
+  max-width: min( calc(100% - 32px), 420px );
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #222;
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.toast.success { background: #2e7d32; }
+.toast.error { background: #b3261e; }
+
+.btn-save { background: #FF8C00; }
+.btn-pdf { background: #FFA500; }
+.btn-share { background: #FFB347; color: #222; }
+.btn-whatsapp { background: #25D366; color: #fff; }
+.btn-reset { background: #FF6347; }
+.whatsapp-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  justify-content: center;
+  color: #333;
+  font-size: 11px;
+  cursor: pointer;
+  margin-top: 1px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #eef5fc;
+  color: #3d5872;
+}
+
+.whatsapp-option input {
+  width: auto;
+  max-width: none;
+  accent-color: #25D366;
+  cursor: pointer;
+}
+.btn-view { background: #FF8C00; padding: 4px 10px; font-size: 11px; }
+.btn-delete { background: #FF6347; padding: 4px 10px; font-size: 11px; }
+
+.container {
+  background: #fff;
+  padding: 18px 14px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.container h3 {
+  color: #FF8C00;
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.search-input {
+  background: #FFF5E6;
+  border: 2px solid #FF8C00;
+  padding: 10px 12px;
+  border-radius: 30px;
+  width: 100%;
+  font-size: 14px;
+  margin-bottom: 14px;
+  font-family: 'Courier New', monospace;
+}
+
+.history-item {
+  padding: 12px;
+  border-bottom: 2px solid #FFE0CC;
+  background: #FFF5E6;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+.history-item b { color: #FF8C00; }
+
+#openingPlan {
+  font-size: 11px;
+  color: #5b4634;
+  margin-top: 8px;
+  background: #fff2d9;
+  padding: 9px;
+  border-radius: 6px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+#starIcon {
+  text-align: center;
+  display: none;
+  font-size: 24px;
+  margin: 4px 0;
+  color: #FFD700;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+input[type="number"] {
+  width: 100%;
+  max-width: 72px;
+  padding: 8px 4px;
+  font-size: 15px;
+  font-weight: bold;
+  border: 1.5px solid #FF8C00;
+  border-radius: 6px;
+  background: #ffffff;
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+  font-family: 'Courier New', monospace;
+  color: #1a1a1a;
+}
+
+input[type="number"]:focus {
+  background: #fff7e6;
+  outline: 2px solid #FF8C00;
+  outline-offset: 1px;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+#receiptArea td span {
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+#total {
+  font-size: 18px;
+  color: #c75100;
+}
+
+.receipt-no {
+  font-size: 13px;
+  font-weight: bold;
+  color: #FF8C00;
+}
+
+.day-text {
+  font-size: 12px;
+  margin: 4px 0;
+  text-align: center;
+  font-weight: normal;
+}
+
+/* Clone styles for export */
+.receipt-export-clone {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 380px;
+  background: #fff;
+  padding: 16px 12px;
+  border: 2px solid #FF8C00;
+  border-radius: 8px;
+  font-size: 12px;
+  z-index: 9999;
+  box-shadow: inset 0 0 10px rgba(255, 140, 0, 0.1);
+}
+
+.receipt-export-clone .comment-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: #fff7b8;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 8px 0;
+  border: 1px solid #e0b12b;
+  font-size: 12px;
+  line-height: 1.5;
+  min-height: 40px;
+}
+
+.receipt-export-clone .star-icon {
+  text-align: center;
+  display: none;
+  font-size: 24px;
+  margin: 4px 0;
+  color: #FFD700;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.receipt-export-clone table {
+  width: 100%;
+  font-size: 11px;
+  border-collapse: collapse;
+}
+
+.receipt-export-clone th {
+  padding: 6px 2px;
+  font-size: 11px;
+  background: #FF8C00;
+  color: white;
+  text-align: center;
+}
+
+.receipt-export-clone td {
+  padding: 6px 2px;
+  font-size: 11px;
+  text-align: center;
+  border-bottom: 1px solid #ffe0cc;
+  vertical-align: middle;
+}
+
+.receipt-export-clone .separator {
+  border-top: 2px dashed #FF8C00;
+  margin: 10px 0;
+  padding-top: 8px;
+}
+
+.receipt-export-clone h2 {
+  font-size: 15px;
+  margin: 10px 0;
+  border-top: 2px solid #FF8C00;
+  padding-top: 8px;
+  text-align: center;
+}
+
+.receipt-export-clone .receipt-no {
+  font-size: 13px;
+  font-weight: bold;
+  color: #FF8C00;
+  text-align: center;
+}
+
+.receipt-export-clone .day-text {
+  font-size: 12px;
+  margin: 4px 0;
+  text-align: center;
+  font-weight: normal;
+}
+
+.receipt-export-clone p {
+  text-align: center;
+  margin: 6px 0;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+@media (max-width: 480px) {
+  #receiptArea {
+    padding: 12px 8px;
+    font-size: 11px;
+  }
+  #receiptArea table {
+    font-size: 10px;
+  }
+  #receiptArea th, #receiptArea td {
+    padding: 5px 2px;
+    font-size: 10px;
+  }
+  input[type="number"] {
+    max-width: 60px;
+    padding: 8px 2px;
+    font-size: 14px;
+  }
+  .card input[type="number"] {
+    width: 80px;
+  }
+  button {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  .actions {
+    gap: 6px;
+  }
+  #starIcon {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 768px) {
+  .main-grid {
+    grid-template-columns: 1fr 1.2fr;
+  }
+}
+
+@media (max-width: 767px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    padding: 8px;
+  }
+
+  .app-title {
+    font-size: clamp(19px, 6vw, 24px);
+    margin-bottom: 10px;
+  }
+
+  .main-grid {
+    width: 100%;
+    min-width: 0;
+    gap: 12px;
+  }
+
+  .receipt-area,
+  .container {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 8px;
+  }
+
+  #receiptArea {
+    max-width: 100%;
+  }
+
+  .cash-expenses {
+    padding: 10px;
+  }
+
+  .cash-expense-row {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: auto 40px auto 42px auto 48px;
+    gap: 4px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .cash-expense-row input[type="number"] {
+    width: 42px;
+    max-width: 42px;
+    font-size: 12px;
+  }
+
+  .cash-expense-row > span,
+  .multiply::after {
+    font-size: 9px;
+  }
+
+  .computed-value {
+    min-width: 34px;
+  }
+
+  .actions {
+    gap: 6px;
+  }
+
+  .actions button {
+    min-height: 34px;
+    padding-left: 10px;
+    padding-right: 10px;
+    font-size: 12px;
+  }
+
+  .whatsapp-option {
+    font-size: 10px;
+  }
+
+  .search-input {
+    margin-bottom: 10px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  body {
+    padding: 16px;
+  }
+
+  .main-grid {
+    gap: 16px;
+  }
+
+  #receiptArea {
+    max-width: 420px;
+  }
+}
+
+@media (min-width: 1200px) {
+  body {
+    padding: 24px;
+  }
+
+  .main-grid {
+    max-width: 1120px;
+    gap: 28px;
+  }
+
+  #receiptArea {
+    max-width: 420px;
+  }
+}
+
+/* Keep the browser print fallback focused on a clean receipt. */
+@media print {
+  @page {
+    size: auto;
+    margin: 10mm;
+  }
+
+  body {
+    background: #fff;
+    padding: 0;
+  }
+
+  .app-title,
+  .container,
+  .actions,
+  #openingCashPanel,
+  #toast {
+    display: none !important;
+  }
+
+  .main-grid,
+  .receipt-area {
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    box-shadow: none;
+  }
+
+  #receiptArea {
+    max-width: 380px;
+    margin: 0 auto;
+    border: 1px solid #222;
+    box-shadow: none;
+  }
+
+  #receiptArea input,
+  #receiptArea textarea {
+    color: #000;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cash-expenses {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-hide-empty-comments #comments {
+    display: none !important;
+  }
+}
+
