@@ -562,21 +562,36 @@ button:active {
   min-width: 48px;
   min-height: 48px;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.95);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.28);
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.72), transparent 32%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.16));
   backdrop-filter: blur(12px) saturate(150%);
   -webkit-backdrop-filter: blur(12px) saturate(150%);
   color: #fff;
-  font-size: 23px;
+  font-size: 24px;
+  font-weight: 700;
   line-height: 1;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    0 8px 18px rgba(78, 48, 8, 0.34),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9),
+    inset 0 -3px 6px rgba(91, 54, 10, 0.16);
 }
 
 .back-to-top.visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+.back-to-top:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 11px 22px rgba(78, 48, 8, 0.4),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 6px rgba(91, 54, 10, 0.16);
 }
 
 .btn-save { background: #FF8C00; }
