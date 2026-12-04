@@ -598,7 +598,11 @@ async function saveImage() {
     document.body.removeChild(link);
     showToast("Image saved", "success");
   } catch (error) {
-    showToast("Image error: " + (error.message || "try again"), "error");
+    if (error && error.name === "AbortError") {
+      showToast("Image sharing cancelled.");
+      return;
+    }
+    showToast("We couldn't prepare the image. Please try again.", "error");
     console.error(error);
   }
 }
