@@ -332,6 +332,16 @@ body {
   color: #245a8d;
 }
 
+/* Center the received-bag count in exported PNG/PDF receipts. */
+.receipt-export-clone .cash-expense-row {
+  grid-template-columns: minmax(0, 1.7fr) 42px auto 52px auto 52px;
+  justify-content: stretch;
+}
+
+.receipt-export-clone .cash-expense-row > span:nth-child(2) {
+  text-align: center;
+}
+
 /* Keep all Ice controls in the Ice-blue theme. */
 .cash-expenses input[type="number"],
 .cash-expenses select {
