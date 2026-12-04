@@ -410,7 +410,9 @@ function createExportClone() {
   // Replace ice payment inputs while keeping their labels visible
   clone.querySelectorAll("#iceBagsSent, #iceBagTotal, #iceBagsLeft").forEach(input => {
     const span = document.createElement("span");
-    span.textContent = Number(input.value || 0).toFixed(2);
+    const value = Number(input.value || 0);
+    const isBagCount = input.id === "iceBagsSent" || input.id === "iceBagsLeft";
+    span.textContent = isBagCount ? (Number.isInteger(value) ? String(value) : String(value)) : value.toFixed(2);
     input.parentNode.replaceChild(span, input);
   });
 
