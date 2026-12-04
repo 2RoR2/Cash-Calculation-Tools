@@ -619,7 +619,16 @@ function shareWhatsApp() {
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`;
   const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   if (isMobile) {
-    window.location.assign(whatsappUrl);
+    const whatsappAppUrl = `whatsapp://send?text=${encodeURIComponent(lines.join("\n"))}`;
+    let fallbackTimer;
+    const stopFallback = () => clearTimeout(fallbackTimer);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") stopFallback();
+    }, { once: true });
+    fallbackTimer = setTimeout(() => {
+      if (document.visibilityState === "visible") window.location.assign(whatsappUrl);
+    }, 1500);
+    window.location.assign(whatsappAppUrl);
     return;
   }
 
