@@ -598,6 +598,7 @@ async function saveImage() {
     document.body.removeChild(link);
     showToast("Image saved", "success");
   } catch (error) {
+    if (error && error.name === "AbortError") return;
     showToast("Image error: " + (error.message || "try again"), "error");
     console.error(error);
   }
