@@ -163,6 +163,20 @@ function setupDraftAutosave() {
   window.addEventListener("pagehide", saveDraft);
 }
 
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function setupBackToTop() {
+  const button = document.getElementById("backToTop");
+  if (!button) return;
+  const updateVisibility = () => {
+    button.classList.toggle("visible", window.scrollY > 240);
+  };
+  window.addEventListener("scroll", updateVisibility, { passive: true });
+  updateVisibility();
+}
+
 function updateOpeningSummary(total, target) {
   const cashToTakeOut = Math.max(0, total - target);
   if (target <= 0) {
@@ -706,6 +720,7 @@ document.addEventListener("DOMContentLoaded", () => {
   updateDayOfWeek();
   setupNumberInputEditing();
   setupDraftAutosave();
+  setupBackToTop();
   resetForm(false);
   restoreDraft();
   renderHistory();
