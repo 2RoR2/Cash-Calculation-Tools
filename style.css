@@ -557,19 +557,26 @@ button:active {
   bottom: 18px;
   z-index: 9998;
   display: none;
-  min-width: 72px;
-  min-height: 36px;
-  padding: 8px 12px;
-  border: 1px solid #d96f00;
-  border-radius: 18px;
-  background: #ff8c00;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
   color: #fff;
-  font-size: 12px;
+  font-size: 23px;
+  line-height: 1;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
 }
 
 .back-to-top.visible {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .btn-save { background: #FF8C00; }
