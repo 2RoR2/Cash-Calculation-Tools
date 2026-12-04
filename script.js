@@ -560,9 +560,39 @@ async function saveImage() {
     // Remove clone
     document.body.removeChild(clone);
 
+    const filename = document.getElementById("receiptNo").innerText + ".png";
+    const imageData = canvas.toDataURL("image/png");
+    const imageBlob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+    const imageFile = imageBlob ? new File([imageBlob], filename, { type: "image/png" }) : null;
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    if (isMobile && imageFile && navigator.canShare && navigator.canShare({ files: [imageFile] })) {
+      await navigator.share({ files: [imageFile], title: "Cash Count Receipt" });
+      showToast("Image ready to share", "success");
+      return;
+    }
+
+    if (isMobile) {
+      const previewWindow = window.open("", "_blank");
+      if (previewWindow) {
+        previewWindow.document.title = filename;
+        previewWindow.document.body.style.margin = "0";
+        previewWindow.document.body.style.background = "#222";
+        const image = previewWindow.document.createElement("img");
+        image.src = imageData;
+        image.alt = "Cash count receipt";
+        image.style.width = "100%";
+        image.style.height = "auto";
+        previewWindow.document.body.appendChild(image);
+      } else {
+        window.location.assign(imageData);
+      }
+      return;
+    }
+
     const link = document.createElement("a");
-    link.href = canvas.toDataURL("image/png");
-    link.download = document.getElementById("receiptNo").innerText + ".png";
+    link.href = imageData;
+    link.download = filename;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
